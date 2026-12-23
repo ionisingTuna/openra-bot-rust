@@ -1,5 +1,7 @@
 # OpenRA Bot Rust
 
+[Watch the 8 second promo](promo/promo.mp4)
+
 A desktop bot that plays the opening of an **offline Allied Red Alert skirmish** in [OpenRA](https://www.openra.net/). It deploys the MCV, places seven structures, and queues five light tanks. The placement loop waits for the game's `READY` label, tries another tile if the game rejects a placement, and stops if it cannot confirm a step. It does not read game memory or edit game files.
 
 ![OpenRA after the automated opener: the Allied base, two light tanks on the field and three remaining in the vehicle queue](gameplay.png)
