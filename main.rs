@@ -23,6 +23,7 @@ const HELP: &str = "openra-bot
   openra-bot plan
   openra-bot profile <folder> [--legacy-timing]
   openra-bot capture <screenshot.png> [--window-title TITLE]
+  openra-bot preflight <screenshot.png> [--templates reference-profile] [--confidence 0.85]
   openra-bot crop <screenshot.png> <template.png> <x> <y> <w> <h>
   openra-bot match <screenshot.png> <template.png> [--confidence 0.85]
   openra-bot run --offline-skirmish [--templates reference-profile] [--spacing 72]
@@ -93,6 +94,17 @@ fn settings(args: &[String]) -> Result<Settings> {
     Ok(s)
 }
 
+fn settings_for_preflight(args: &[String]) -> Result<Settings> {
+    let mut options = vec!["--offline-skirmish".to_string()];
+    for pair in args.chunks(2) {
+        if !matches!(pair, [name, _] if name == "--templates" || name == "--confidence") {
+            return Err("preflight only accepts --templates and --confidence".into());
+        }
+        options.extend_from_slice(pair);
+    }
+    settings(&options)
+}
+
 fn main() -> ExitCode {
     let args: Vec<_> = env::args().skip(1).collect();
     match entry(&args) {
@@ -160,6 +172,19 @@ fn entry(args: &[String]) -> Result<()> {
                 } else {
                     "ready-confirmed placement"
                 }
+            );
+        }
+        Some("preflight") => {
+            let (shot, options) = args[1..]
+                .split_first()
+                .ok_or("preflight requires a screenshot of the undeployed MCV")?;
+            let config = settings_for_preflight(options)?;
+            let profile = session::Profile::load(&config.templates, false)?;
+            let frame = vision::read_png(Path::new(shot))?;
+            let hit = profile.check_start(&frame, config.confidence)?;
+            println!(
+                "MCV match at ({}, {}), score {:.3}. Profile complete; no inputs sent.",
+                hit.point.0, hit.point.1, hit.score
             );
         }
         Some("capture") => {
@@ -249,6 +274,14 @@ mod tests {
         .unwrap();
         assert_eq!(cfg.delay_scale, 2.0);
         assert_eq!(cfg.spacing, 90);
+    }
+
+    #[test]
+    fn preflight_excludes_live_options() {
+        assert!(settings_for_preflight(&arguments(&["--confidence", "0.9"])).is_ok());
+        assert!(settings_for_preflight(&arguments(&["--confidence"])).is_err());
+        assert!(settings_for_preflight(&arguments(&["--delay-scale", "2"])).is_err());
+        assert!(settings_for_preflight(&arguments(&["--offline-skirmish"])).is_err());
     }
 
     #[test]
