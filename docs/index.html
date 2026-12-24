@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Rust desktop bot that plays the opening of an offline Allied skirmish in OpenRA Red Alert. It checks the game screen after each step and stops when it cannot confirm progress.">
+  <title>OpenRA Bot Rust</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: light dark; --bg: #edf1fb; --surface: #fff; --text: #152441; --muted: #394a68; --accent: #4932a9; --on-accent: #fff; --edge: #c2cbe2; --focus: #9c400f; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #11192c; --surface: #192440; --text: #f4f6ff; --muted: #c0cbe3; --accent: #d1c4ff; --on-accent: #242047; --edge: #485776; --focus: #ffc997; } }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; }
+    main { width: min(46rem, 100% - 2rem); margin: clamp(1rem, 7vw, 5rem) auto; padding: clamp(1.3rem, 5vw, 3.1rem); border: 1px solid var(--edge); border-radius: 1.25rem; background: var(--surface); }
+    .tag { margin: 0; color: var(--accent); font-weight: 750; font-size: .85rem; letter-spacing: .06em; }
+    h1 { font-size: clamp(2.3rem, 8vw, 4rem); line-height: 1.08; letter-spacing: -.045em; margin: .45em 0 .3em; }
+    p { color: var(--muted); max-width: 58ch; }
+    .lead { font-size: 1.165rem; margin-bottom: 1.4rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .65rem; }
+    a { display: inline-block; padding: .65rem .95rem; border: 1px solid var(--accent); border-radius: .55rem; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; }
+    a.secondary { background: var(--surface); color: var(--accent); }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    section { border-top: 1px solid var(--edge); margin-top: 1.9rem; padding-top: 1rem; }
+    h2 { font-size: 1.35rem; margin: 0; }
+    section p { margin: .4rem 0 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="tag">Rust / Linux X11 / Windows</p>
+      <h1>OpenRA Bot Rust</h1>
+      <p class="lead">A Rust desktop bot that plays the opening of an offline Allied skirmish in OpenRA Red Alert. It checks the game screen after each step and stops when it cannot confirm progress.</p>
+    </header>
+    <nav aria-label="Project links"><a href="https://github.com/ionisingTuna/openra-bot-rust">View on GitHub</a></nav>
+    <section aria-labelledby="start">
+      <h2 id="start">Build it from source</h2>
+      <p>Use Rust 1.88 or newer and the OpenRA Red Alert reference setup in the repository. Live game input was tested on Linux/X11. The Windows backend builds, but Windows gameplay has not been verified.</p>
+    </section>
+  </main>
+</body>
+</html>
