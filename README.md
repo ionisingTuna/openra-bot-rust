@@ -24,11 +24,12 @@ Order: power plant, barracks, ore refinery, war factory, second power plant, sec
 cargo run --release --locked -- plan
 cargo run --release --locked -- profile reference-profile
 cargo run --release --locked -- capture openra-shot.png
+cargo run --release --locked -- preflight openra-shot.png
 cargo run --release --locked -- crop openra-shot.png my-template.png 1073 302 58 42
 cargo run --release --locked -- match openra-shot.png my-template.png
 ```
 
-`capture` uses the same `F8` focus check but sends no input. `crop`, `profile`, `plan` and `match` do not need a game window. Capture a new pair of images if the UI scale, language, terrain or zoom differs. Crop around the icon when idle and around its centre and `READY` label when done (roughly 38 × 17 pixels at UI scale 1). Name the ready crop `ready-` followed by the regular filename and check [the profile guide](reference-profile/README.md) for the names. Pass `--templates <folder>` to use your own profile.
+`capture` uses the same `F8` focus check but sends no input. Capture the undeployed MCV first, then run `preflight` to check that the profile is complete and that its starting MCV crops match your saved screenshot. A successful preflight reports the centre and score; a mismatch exits nonzero without sending input. A pass does not check the later in-game screens. Put `--templates path/to/folder` on both `preflight` and `run` if using a custom profile. `preflight`, `crop`, `profile`, `plan` and `match` do not need a game window. Capture a new pair of images if the UI scale, language, terrain or zoom differs. Crop around the icon when idle and around its centre and `READY` label when done (roughly 38 × 17 pixels at UI scale 1). Name the ready crop `ready-` followed by the regular filename and check [the profile guide](reference-profile/README.md) for the names. Pass `--templates <folder>` to use your own profile.
 
 - `--spacing 72` sets the first ring of placement candidates in client pixels; higher rings are tried if needed. Widen the spacing or choose a less cramped starting area if the placement loop stops.
 - `--delay-scale 2` increases the time allowed for production without replacing the visual check. Use it on slow systems or slower game speeds.

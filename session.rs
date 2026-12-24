@@ -64,6 +64,20 @@ impl Profile {
         }
         Ok(p)
     }
+
+    pub fn check_start(&self, frame: &GrayImage, confidence: f64) -> Result<Hit> {
+        let mut best: Option<Hit> = None;
+        for crop in &self.normal[&Target::Mcv] {
+            if let Some(hit) = crop.locate(frame, confidence, || Ok(()))?
+                && best.is_none_or(|previous| hit.score > previous.score)
+            {
+                best = Some(hit);
+            }
+        }
+        best.ok_or_else(|| format!(
+            "cannot find an undeployed MCV at confidence {confidence:.2}; check the camera, pixel scale and profile"
+        ))
+    }
 }
 
 fn load_group(path: &Path, names: &[String]) -> Result<Vec<Template>> {
